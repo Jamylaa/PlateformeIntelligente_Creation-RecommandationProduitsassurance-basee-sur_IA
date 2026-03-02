@@ -1,0 +1,25 @@
+form {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+input.form-control {
+  margin-bottom: 15px;
+}
+
+button[type="submit"] {
+  background-color: #df300d;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+button[type="submit"]:hover {
+  background-color: #b7240a;
+  color: #fff;
+}

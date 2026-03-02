@@ -1,0 +1,117 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+      <!-- Barre de progression -->
+      <div class="progress mb-3" style="height: 10px; border-radius: 10px;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+             role="progressbar"
+             [style.width.%]="(currentStep / questions.length) * 100">
+        </div>
+      </div>
+
+      <!-- Chat Card -->
+      <div class="card border-0 shadow-lg chat-card">
+
+        <!-- Header -->
+        <div class="card-header bg-dark text-white d-flex align-items-center p-3">
+          <div class="status-dot bg-success me-2"></div>
+          <h5 class="mb-0 flex-grow-1">Assistant Produit</h5>
+          <button class="btn btn-sm btn-outline-light"
+                  (click)="resetChat()">
+            Réinitialiser
+          </button>
+        </div>
+
+        <!-- Chat messages -->
+        <div class="card-body chat-body p-4" #chatContainer>
+
+          <div *ngFor="let msg of messages"
+               class="message-wrapper"
+               [ngClass]="msg.sender === 'user' ? 'user-wrapper' : 'bot-wrapper'">
+
+            <div class="bubble shadow-sm"
+                 [ngClass]="msg.sender === 'user'
+                   ? 'bg-primary text-white'
+                   : 'bg-light text-dark border'">
+
+              <span [innerHTML]="msg.text"></span>
+            </div>
+          </div>
+
+          <!-- Typing animation -->
+          <div *ngIf="isTyping" class="bot-wrapper">
+            <div class="bubble bg-light border p-2">
+              <span class="dot-flashing"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer bg-white p-3 border-top-0">
+
+          <!-- VERSION RAPIDE -->
+          <div *ngIf="currentStep === 2 && !awaitingConfirmation"
+               class="d-flex gap-2 mb-2 justify-content-center">
+
+            <button *ngFor="let ver of [1.0,1.1,2.0]"
+                    class="btn btn-outline-primary btn-sm"
+                    (click)="handleUserInput(ver.toString())">
+              {{ver}}
+            </button>
+          </div>
+
+          <!-- CATEGORIE RAPIDE -->
+          <div *ngIf="currentStep === 3 && !awaitingConfirmation"
+               class="d-flex flex-wrap gap-2 mb-3 justify-content-center">
+
+            <button *ngFor="let cat of ['Sante','Habitation','Auto']"
+                    class="btn btn-sm rounded-pill px-3"
+                    [ngClass]="{
+                      'btn-success': cat==='Sante',
+                      'btn-warning': cat==='Habitation',
+                      'btn-danger': cat==='Auto'
+                    }"
+                    (click)="handleUserInput(cat)">
+              {{cat}}
+            </button>
+          </div>
+
+          <!-- CONFIRMATION BOUTONS -->
+          <div *ngIf="awaitingConfirmation"
+               class="text-center mb-3">
+
+            <button class="btn btn-success me-3 px-4"
+                    (click)="confirmCreation()">
+              ✅ Confirmer
+            </button>
+
+            <button class="btn btn-danger px-4"
+                    (click)="cancelCreation()">
+              ❌ Annuler
+            </button>
+          </div>
+
+          <!-- INPUT -->
+          <div class="input-group">
+
+            <input #userInput
+                   [type]="currentStep === 1 ? 'date' : 'text'"
+                   class="form-control border-2"
+                   placeholder="Écrivez ici..."
+                   (keyup.enter)="handleUserInput(userInput.value); userInput.value=''">
+
+            <button class="btn btn-primary px-4"
+                    (click)="handleUserInput(userInput.value); userInput.value=''">
+              <i class="bi bi-send"></i> Envoyer
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

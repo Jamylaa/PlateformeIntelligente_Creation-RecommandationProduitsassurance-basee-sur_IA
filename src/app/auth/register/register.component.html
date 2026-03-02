@@ -1,0 +1,99 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm p-4">
+        <h2 class="mb-4 text-center">Créer un compte Admin</h2>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+          <!-- Nom d'utilisateur -->
+          <div class="mb-3">
+            <label for="userName" class="form-label">Nom d'utilisateur</label>
+            <input id="userName" type="text" formControlName="userName" 
+                   class="form-control" placeholder="Entrez votre nom d'utilisateur"
+                   required>
+            <div class="invalid-feedback" *ngIf="registerForm.get('userName')?.invalid && registerForm.get('userName')?.touched">
+              Le nom d'utilisateur est obligatoire.
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" formControlName="email"
+                   class="form-control" placeholder="exemple@domaine.com"
+                   required>
+            <div class="invalid-feedback" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              Veuillez entrer un email valide.
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="mb-3">
+            <label for="phone" class="form-label">Téléphone</label>
+            <input id="phone" type="tel" formControlName="phone" class="form-control"
+                   placeholder="Ex: 12345678" required>
+            <div class="invalid-feedback" *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+              Le numéro de téléphone est obligatoire.
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input id="password" type="password" formControlName="password" class="form-control"
+                   placeholder="Entrez un mot de passe" required>
+            <div class="invalid-feedback" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              Le mot de passe est obligatoire.
+            </div>
+          </div>
+
+          <!-- Département -->
+          <div class="mb-3">
+            <label id="departmentLabel" for="department" class="form-label">Département</label>
+            <select id="department" formControlName="department" class="form-select" 
+                    aria-label="Département" required>
+               <option value="IT">IT</option>
+              <option value="Finance">Finance</option>
+            </select>
+          </div>
+
+          <!-- Bouton S'inscrire -->
+          <div class="d-grid mt-4">
+            <button type="submit" [disabled]="registerForm.invalid" class="btn btn-danger btn-lg">
+              S'inscrire
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- <div class="mb-3">
+            <label id="roleLabel" for="role" class="form-label">Rôle</label>
+            <select id="role" formControlName="role" class="form-select" aria-labelledby="roleLabel" required>
+              <option value="client">Client</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div> -->
+<!-- Company Name (Client uniquement) -->
+<!--<div class="mb-3" *ngIf="registerForm.get('role')?.value === 'client'">
+  <label for="companyName" class="form-label">
+    Company Name
+  </label> -->
+
+  <!-- <input
+    id="companyName"
+    type="text"
+    formControlName="companyName"
+    class="form-control"
+    placeholder="e.g. Vermeg SA"
+    aria-describedby="companyNameHelp"
+  > -->
+<!-- <small id="companyNameHelp" class="form-text text-muted">
+    Enter the official registered company name.
+    </small> 
+    </div>-->

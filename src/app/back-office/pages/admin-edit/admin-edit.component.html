@@ -1,0 +1,107 @@
+<div class="container mt-3">
+  <h2>Modifier Admin</h2>
+
+  <div *ngIf="loading" class="text-center mt-3">
+    <span class="spinner-border"></span> Chargement de l'admin...
+  </div>
+
+  <form *ngIf="!loading && admin"
+        #adminForm="ngForm"
+        (ngSubmit)="updateAdmin(adminForm)"
+        novalidate>
+
+    <!-- Nom -->
+    <div class="mb-3">
+      <label for="userName" class="form-label">Nom</label>
+      <input id="userName"
+             type="text"
+             [(ngModel)]="admin.userName"
+             name="userName"
+             class="form-control"
+             required
+             placeholder="Entrez le nom"
+             #userNameRef="ngModel">
+      <div class="text-danger mt-1" *ngIf="userNameRef.invalid && userNameRef.touched">
+        Nom obligatoire
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input id="email"
+             type="email"
+             [(ngModel)]="admin.email"
+             name="email"
+             class="form-control"
+             required
+             email
+             placeholder="Entrez l'email"
+             #emailRef="ngModel">
+      <div class="text-danger mt-1" *ngIf="emailRef.invalid && emailRef.touched">
+        <span *ngIf="emailRef.errors?.['required']">Email obligatoire</span>
+        <span *ngIf="emailRef.errors?.['email']">Email invalide</span>
+      </div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="mb-3">
+      <label for="phone" class="form-label">Téléphone</label>
+      <input id="phone"
+             type="text"
+             [(ngModel)]="admin.phone"
+             name="phone"
+             class="form-control"
+             required
+             pattern="[0-9]{8,15}"
+             placeholder="Ex: 12345678"
+             (input)="onPhoneInput($event)"
+             #phoneRef="ngModel">
+      <div class="text-danger mt-1" *ngIf="phoneRef.invalid && phoneRef.touched">
+        <span *ngIf="phoneRef.errors?.['required']">Numéro obligatoire</span>
+        <span *ngIf="phoneRef.errors?.['pattern']">8 à 15 chiffres uniquement</span>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label for="password" class="form-label">Mot de passe</label>
+      <input id="password"
+             type="password"
+             [(ngModel)]="admin.password"
+             name="password"
+             class="form-control"
+             minlength="6"
+             placeholder="Minimum 6 caractères"
+             #passwordRef="ngModel">
+      <div class="text-danger mt-1" *ngIf="passwordRef.invalid && passwordRef.touched">
+        Minimum 6 caractères
+      </div>
+    </div>
+
+    <!-- Department -->
+    <div class="mb-3">
+      <label for="department" class="form-label">Département</label>
+      <select id="department"
+              [(ngModel)]="admin.department"
+              name="department"
+              class="form-select"
+              required
+              #departmentRef="ngModel">
+        <option [ngValue]="DepartmentEnum.IT">IT</option>
+        <option [ngValue]="DepartmentEnum.Finance">Finance</option>
+      </select>
+      <div class="text-danger mt-1" *ngIf="departmentRef.invalid && departmentRef.touched">
+        Sélectionnez le département
+      </div>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success"
+            [disabled]="adminForm.invalid"
+            aria-label="Mettre à jour l'admin">
+      Mettre à jour
+    </button>
+
+  </form>
+</div>

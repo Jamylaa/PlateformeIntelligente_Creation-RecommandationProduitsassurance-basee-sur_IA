@@ -1,0 +1,62 @@
+<div class="container mt-3">
+  <h2>Créer un Admin</h2>
+
+  <form #adminForm="ngForm" (ngSubmit)="createAdmin(adminForm)" novalidate>
+
+    <!-- Nom -->
+    <div class="mb-2">
+      <label for="userName">Nom</label>
+      <input id="userName" type="text" [(ngModel)]="userName" name="userName"
+             class="form-control" required placeholder="Entrez le nom" #userName="ngModel">
+      <div class="text-danger mt-1" *ngIf="userName.invalid && userName.touched">
+        Nom obligatoire
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-2">
+      <label for="email">Email</label>
+      <input id="email" type="email" [(ngModel)]="email" name="email"
+             class="form-control" required email placeholder="Entrez l'email" #email="ngModel">
+      <div class="text-danger mt-1" *ngIf="email.invalid && email.touched">
+        <span *ngIf="email.errors?.['required']">Email obligatoire</span>
+        <span *ngIf="email.errors?.['email']">Email invalide</span>
+      </div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="mb-2">
+      <label for="phone">Phone</label>
+      <input id="phone" type="text" [(ngModel)]="phone" name="phone"
+             class="form-control" required placeholder="Entrez le numéro de téléphone"
+             pattern="[0-9]{8,15}" #phone="ngModel" (input)="onPhoneInput($event)">
+      <div class="text-danger mt-1" *ngIf="phone.invalid && phone.touched">
+        <span *ngIf="phone.errors?.['required']">Numéro obligatoire</span>
+        <span *ngIf="phone.errors?.['pattern']">Doit contenir uniquement 8 à 15 chiffres</span>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-2">
+      <label for="password">Password</label>
+      <input id="password" type="password" [(ngModel)]="password" name="password"
+             class="form-control" required minlength="6" placeholder="Entrez le mot de passe" #password="ngModel">
+      <div class="text-danger mt-1" *ngIf="password.invalid && password.touched">
+        <span *ngIf="password.errors?.['required']">Mot de passe obligatoire</span>
+        <span *ngIf="password.errors?.['minlength']">Minimum 6 caractères</span>
+      </div>
+    </div>
+
+    <!-- Department -->
+    <div class="mb-2">
+      <label for="department">Department</label>
+      <select id="department" [(ngModel)]="department" name="department" class="form-control">
+        <option value="IT">IT</option>
+        <option value="Finance">Finance</option>
+      </select>
+    </div>
+
+    <button class="btn btn-success" [disabled]="adminForm.invalid">Créer</button>
+
+  </form>
+</div>

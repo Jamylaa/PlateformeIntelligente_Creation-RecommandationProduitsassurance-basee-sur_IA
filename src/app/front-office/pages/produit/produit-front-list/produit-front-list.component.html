@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Les Produits disponibles</h2>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-danger"></div>
+  </div>
+
+  <!-- Liste des produits -->
+  <div class="row" *ngIf="!loading">
+    <div class="col-md-4 mb-4" *ngFor="let produit of produits">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ produit.nomProduit }}</h5>
+          <p class="text-muted">Catégorie : {{ produit.category }}</p>
+          <p>Version : {{ produit.version }}</p>
+          <p *ngIf="produit.basePrice">Prix de base : {{ produit.basePrice }} DT</p>
+
+          <!-- Bouton Voir détails -->
+          <a [routerLink]="['/produit-detail', produit.idProduit]" 
+             class="btn btn-outline-danger btn-sm">
+            Voir détails
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

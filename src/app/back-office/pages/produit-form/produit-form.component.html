@@ -1,0 +1,98 @@
+<h2 class="mb-4">Créer un Produit manuel</h2>
+
+<form (ngSubmit)="saveProduit()" #form="ngForm" class="needs-validation" novalidate>
+
+  <!-- Nom du produit -->
+  <div class="mb-3">
+    <label id="nomProduitLabel" for="nomProduit" class="form-label">Nom du produit</label>
+    <input 
+      id="nomProduit"
+      type="text"
+      name="nomProduit"
+      class="form-control"
+      [(ngModel)]="produit.nomProduit"
+      placeholder="Entrez le nom"
+      required
+      aria-labelledby="nomProduitLabel">
+    <div class="invalid-feedback">
+      Le nom du produit est obligatoire.
+    </div>
+  </div>
+
+  <!-- Date d'effet -->
+  <div class="mb-3">
+    <label id="effectiveDateLabel" for="effectiveDate" class="form-label">Date d'effet</label>
+    <input 
+      id="effectiveDate"
+      type="date"
+      name="effectiveDate"
+      class="form-control"
+      [(ngModel)]="produit.effectiveDate"
+      aria-labelledby="effectiveDateLabel"
+      required>
+    <div class="invalid-feedback">
+      La date d'effet est obligatoire.
+    </div>
+  </div>
+
+  <!-- Version -->
+  <div class="mb-3">
+    <label id="versionLabel" for="version" class="form-label">Version</label>
+    <input 
+      id="version"
+      type="number"
+      name="version"
+      class="form-control"
+      [(ngModel)]="produit.version"
+      min="1"
+      placeholder="Ex: 1"
+      aria-labelledby="versionLabel"
+      required>
+    <div class="invalid-feedback">
+      La version doit être au moins 1.
+    </div>
+  </div>
+
+  <!-- Catégorie -->
+  <div class="mb-3">
+    <label id="categoryLabel" for="category" class="form-label">Catégorie</label>
+    <select 
+      id="category"
+      name="category"
+      class="form-select"
+      [(ngModel)]="produit.category"
+      aria-labelledby="categoryLabel"
+      required>
+      <option value="">Sélectionnez</option>
+      <option value="sante">Santé</option>
+      <option value="habitation">Habitation</option>
+      <option value="auto">Auto</option>
+    </select>
+    <div class="invalid-feedback">
+      Veuillez sélectionner une catégorie.
+    </div>
+  </div>
+
+  <!-- Nombre de bénéficiaires -->
+  <div class="mb-3">
+    <label id="nombreBeneficiariesLabel" for="nombreBeneficiaries" class="form-label">Nombre de bénéficiaires</label>
+    <input
+      id="nombreBeneficiaries"
+      type="number"
+      name="nombreBeneficiaries"
+      class="form-control"
+      [(ngModel)]="produit.nombreBeneficiaries"
+      min="1"
+      aria-labelledby="nombreBeneficiariesLabel"
+      required>
+    <div class="invalid-feedback">
+      Veuillez entrer un nombre valide de bénéficiaires.
+    </div>
+  </div>
+
+  <!-- Bouton Créer -->
+  <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+    Créer
+  </button>
+
+</form>

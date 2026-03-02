@@ -1,0 +1,107 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Simulation Assurance</h2>
+
+  <form (ngSubmit)="submitForm()" #insuranceForm="ngForm">
+
+    <!-- Catégorie -->
+    <div class="form-group mb-3">
+      <label for="categorySelect">Catégorie</label>
+      <select id="categorySelect"
+              name="category"
+              class="form-control"
+              [(ngModel)]="insuranceRequest.category"
+              required>
+        <option value="">-- Sélectionner --</option>
+        <option value="sante">Santé</option>
+        <option value="auto">Auto</option>
+        <option value="habitation">Habitation</option>
+      </select>
+    </div>
+
+    <!-- Score Client -->
+    <div class="form-group mb-3">
+      <label for="clientScoreInput">Score Client</label>
+      <input id="clientScoreInput"
+             type="number"
+             name="clientScore"
+             class="form-control"
+             [(ngModel)]="insuranceRequest.clientScore"
+             required
+             min="0">
+    </div>
+
+    <!-- Durée de couverture -->
+    <div class="form-group mb-3">
+      <label for="coverageDurationInput">Durée Couverture (années)</label>
+      <input id="coverageDurationInput"
+             type="number"
+             name="coverageDuration"
+             class="form-control"
+             [(ngModel)]="insuranceRequest.coverageDuration"
+             min="0">
+    </div>
+
+    <!-- Capital couverture -->
+    <div class="form-group mb-3">
+      <label for="coverageCapitalInput">Capital Couverture</label>
+      <input id="coverageCapitalInput"
+             type="number"
+             name="coverageCapital"
+             class="form-control"
+             [(ngModel)]="insuranceRequest.coverageCapital"
+             min="0">
+    </div>
+
+    <!-- Risque santé (optionnel pour Santé) -->
+    <div *ngIf="insuranceRequest.category === 'sante'" class="form-group mb-3">
+      <label for="healthRiskLevelSelect">Niveau de risque santé</label>
+      <select id="healthRiskLevelSelect"
+              name="healthRiskLevel"
+              class="form-control"
+              [(ngModel)]="insuranceRequest.healthRiskLevel">
+        <option value="">-- Sélectionner --</option>
+        <option value="low">Faible</option>
+        <option value="medium">Moyen</option>
+        <option value="high">Élevé</option>
+      </select>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary mt-2"
+            [disabled]="insuranceForm.invalid">
+      Simuler
+    </button>
+
+  </form>
+
+  <!-- RESULTAT -->
+  <div *ngIf="insuranceResponse" class="result-card mt-4 p-3 border rounded bg-light">
+    <h3>Résultat</h3>
+    <p>Score Final : <strong>{{ insuranceResponse.finalScore }}</strong></p>
+    <p>
+      Éligibilité :
+      <span [ngClass]="{
+        'text-success fw-bold': insuranceResponse.eligibility === 'ACCEPTED',
+        'text-danger fw-bold': insuranceResponse.eligibility === 'REJECTED'
+      }">
+        {{ insuranceResponse.eligibility }}
+      </span>
+    </p>
+
+    <div *ngIf="insuranceResponse.recommendedProducts?.length">
+      <h4>Produits recommandés :</h4>
+      <ul>
+        <li *ngFor="let product of insuranceResponse.recommendedProducts">
+          {{ product }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+    {{ errorMessage }}
+  </div>
+
+</div>

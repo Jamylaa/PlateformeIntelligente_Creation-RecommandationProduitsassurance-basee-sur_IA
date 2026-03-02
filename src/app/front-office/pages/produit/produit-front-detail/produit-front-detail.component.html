@@ -1,0 +1,32 @@
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mt-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a routerLink="/produits-list">Produits</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ produit?.nomProduit }}</li>
+  </ol>
+</nav>
+
+<!-- Détail produit -->
+<div class="container mt-4" *ngIf="!loading && produit">
+  <h2>{{ produit.nomProduit }}</h2>
+
+  <p><strong>Catégorie :</strong> {{ produit.category }}</p>
+  <p><strong>Version :</strong> {{ produit.version }}</p>
+  <p><strong>Date effective :</strong> {{ produit.effectiveDate }}</p>
+  <p><strong>Nombre bénéficiaires :</strong> {{ produit.nombreBeneficiaries }}</p>
+
+  <p *ngIf="produit.minScore"><strong>Score minimum :</strong> {{ produit.minScore }}</p>
+  <p *ngIf="produit.basePrice"><strong>Prix de base :</strong> {{ produit.basePrice }} DT</p>
+  <p *ngIf="produit.coverageDuration"><strong>Durée couverture :</strong> {{ produit.coverageDuration }} mois</p>
+  <p *ngIf="produit.capital"><strong>Capital :</strong> {{ produit.capital }} DT</p>
+
+  <p><strong>Actif :</strong> {{ produit.active ? 'Oui' : 'Non' }}</p>
+
+  <!-- Bouton Retour -->
+  <a routerLink="/produits-list" class="btn btn-secondary mt-3">Retour</a>
+</div>
+
+<!-- Loader -->
+<div *ngIf="loading" class="text-center mt-5">
+  <div class="spinner-border text-danger"></div>
+</div>

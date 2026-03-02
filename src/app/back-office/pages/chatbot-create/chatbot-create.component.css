@@ -1,0 +1,23 @@
+.chat-card { border-radius: 20px; overflow: hidden; }
+.chat-body { height: 450px; overflow-y: auto; background-color: #f8f9fa; scroll-behavior: smooth; }
+
+.message-wrapper { display: flex; margin-bottom: 15px; width: 100%; }
+.bot-wrapper { justify-content: flex-start; }
+.user-wrapper { justify-content: flex-end; }
+
+.bubble { max-width: 80%; padding: 12px 16px; border-radius: 18px; font-size: 0.95rem; line-height: 1.4; }
+.bot-wrapper .bubble { border-bottom-left-radius: 4px; }
+.user-wrapper .bubble { border-bottom-right-radius: 4px; }
+
+.status-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Animation d'entrée */
+.animate-in { animation: fadeInUp 0.3s ease-out; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typing indicator simple */
+.dot-flashing { position: relative; width: 6px; height: 6px; border-radius: 5px; background-color: #989adb; animation: dot-flashing 1s infinite linear alternate; }
+@keyframes dot-flashing { 0% { opacity: 0.2; } 100% { opacity: 1; } }

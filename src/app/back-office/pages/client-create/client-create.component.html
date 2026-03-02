@@ -1,0 +1,87 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm p-4">
+        <h2 class="mb-4 text-center">Créer un Client</h2>
+
+        <!-- Message si l'utilisateur n'est pas admin -->
+        <div *ngIf="!isAdmin" class="alert alert-danger text-center">
+          Vous n'avez pas la permission de créer un client.
+        </div>
+
+        <!-- Formulaire uniquement pour admin -->
+        <form *ngIf="isAdmin" (ngSubmit)="createClient()" #clientForm="ngForm" novalidate>
+
+          <!-- Nom -->
+          <div class="mb-3">
+            <label for="userName" class="form-label">Nom</label>
+            <input id="userName" type="text" [(ngModel)]="client.userName" name="userName"
+                   class="form-control" placeholder="Entrez le nom du client" required
+                   aria-label="Nom du client" #userName="ngModel">
+            <div class="text-danger mt-1" *ngIf="userName.invalid && userName.touched">
+              Nom obligatoire
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" [(ngModel)]="client.email" name="email"
+                   class="form-control" placeholder="exemple@domaine.com" required
+                   aria-label="Email du client" #email="ngModel">
+            <div class="text-danger mt-1" *ngIf="email.invalid && email.touched">
+              <span *ngIf="email.errors?.['required']">Email obligatoire</span>
+              <span *ngIf="email.errors?.['email']">Email invalide</span>
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input id="password" type="password" [(ngModel)]="client.password" name="password"
+                   class="form-control" placeholder="Mot de passe" required minlength="6"
+                   aria-label="Mot de passe du client" #password="ngModel">
+            <div class="text-danger mt-1" *ngIf="password.invalid && password.touched">
+              <span *ngIf="password.errors?.['required']">Mot de passe obligatoire</span>
+              <span *ngIf="password.errors?.['minlength']">
+                Minimum 6 caractères
+              </span>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="mb-3">
+            <label for="phone" class="form-label">Téléphone</label>
+            <input id="phone" type="tel" [(ngModel)]="client.phone" name="phone"
+                   class="form-control" placeholder="Ex: 12345678" required
+                   pattern="[0-9]{8,10}" aria-label="Numéro de téléphone du client" #phone="ngModel">
+            <div class="text-danger mt-1" *ngIf="phone.invalid && phone.touched">
+              <span *ngIf="phone.errors?.['required']">Numéro obligatoire</span>
+              <span *ngIf="phone.errors?.['pattern']">Doit contenir 8 à 10 chiffres</span>
+            </div>
+          </div>
+
+          <!-- Nom de la société -->
+          <div class="mb-3">
+            <label for="companyName" class="form-label">Nom de la société</label>
+            <input id="companyName" type="text" [(ngModel)]="client.companyName" name="companyName"
+                   class="form-control" placeholder="Company Name" required
+                   aria-label="Client's companyName" #companyName="ngModel">
+            <div class="text-danger mt-1" *ngIf="companyName.invalid && companyName.touched">
+              Nom de société obligatoire
+            </div>
+          </div>
+
+          <!-- Bouton créer -->
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-danger btn-lg" 
+                    [disabled]="clientForm.invalid" aria-label="Créer client">
+              Créer
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
