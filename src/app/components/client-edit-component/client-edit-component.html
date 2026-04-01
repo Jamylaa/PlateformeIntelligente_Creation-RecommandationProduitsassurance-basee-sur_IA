@@ -1,0 +1,78 @@
+<div class="container mt-4">
+  <h2>Modifier Client</h2>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="text-center mt-3">
+    <span class="spinner-border" role="status" aria-label="Chargement..."></span> Chargement du client...
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="clientForm" (ngSubmit)="save()">
+
+    <!-- Nom -->
+    <div class="mb-3">
+      <label for="userName" class="form-label">Nom</label>
+      <input id="userName"
+             type="text"
+             formControlName="userName"
+             class="form-control"
+             placeholder="Entrez le nom du client"
+             title="Nom du client"
+             [attr.aria-invalid]="clientForm.get('userName')?.invalid"
+             [attr.aria-describedby]="'userNameError'">
+      <div id="userNameError" class="text-danger mt-1" *ngIf="clientForm.get('userName')?.invalid && clientForm.get('userName')?.touched">
+        Nom obligatoire
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input id="email"
+             type="email"
+             formControlName="email"
+             class="form-control"
+             placeholder="Entrez l'email du client"
+             title="Email du client"
+             [attr.aria-invalid]="clientForm.get('email')?.invalid"
+             [attr.aria-describedby]="'emailError'">
+      <div id="emailError" class="text-danger mt-1" *ngIf="clientForm.get('email')?.invalid && clientForm.get('email')?.touched">
+        <span *ngIf="clientForm.get('email')?.errors?.['required']">Email obligatoire</span>
+        <span *ngIf="clientForm.get('email')?.errors?.['email']">Email invalide</span>
+      </div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="mb-3">
+      <label for="phone" class="form-label">Téléphone</label>
+      <input id="phone"
+             type="text"
+             formControlName="phone"
+             class="form-control"
+             placeholder="Ex: 12345678"
+             title="Téléphone du client"
+             (input)="onPhoneInput($event)"
+             [attr.aria-invalid]="clientForm.get('phone')?.invalid"
+             [attr.aria-describedby]="'phoneError'">
+      <div id="phoneError" class="text-danger mt-1" *ngIf="clientForm.get('phone')?.invalid && clientForm.get('phone')?.touched">
+        <span *ngIf="clientForm.get('phone')?.errors?.['required']">Numéro obligatoire</span>
+        <span *ngIf="clientForm.get('phone')?.errors?.['pattern']">Doit contenir 8 à 10 chiffres</span>
+      </div>
+    </div>
+
+    <!-- Company Name -->
+    <div class="mb-3">
+      <label for="companyName" class="form-label">Nom de la société</label>
+      <input id="companyName"
+             type="text"
+             formControlName="companyName"
+             class="form-control"
+             placeholder="Entrez le nom de la société"
+             title="Nom de la société">
+    </div>
+
+    <!-- Boutons -->
+    <button type="submit" class="btn btn-primary" [disabled]="clientForm.invalid">Enregistrer</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="router.navigate(['/clients'])">Annuler</button>
+
+  </form>
+</div>

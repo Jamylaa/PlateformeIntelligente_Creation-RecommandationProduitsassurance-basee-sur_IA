@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Liste des Admins</h2>
+  <button class="btn btn-success" *ngIf="role === 'admin'" (click)="openAddModal()">Ajouter Admin</button>
+</div>
+
+<div class="card p-3 mb-3 shadow-sm">
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label for="searchName" class="form-label">Nom</label>
+      <input id="searchName" type="text" class="form-control" placeholder="Nom..." [(ngModel)]="searchName">
+    </div>
+    <div class="col-md-4">
+      <label for="searchEmail" class="form-label">Email</label>
+      <input id="searchEmail" type="text" class="form-control" placeholder="Email..." [(ngModel)]="searchEmail">
+    </div>
+    <div class="col-md-4">
+      <label for="searchPhone" class="form-label">Téléphone</label>
+      <input id="searchPhone" type="text" class="form-control" placeholder="Téléphone..." [(ngModel)]="searchPhone">
+    </div>
+  </div>
+</div>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th (click)="sort('userName')" style="cursor:pointer">Nom</th>
+      <th (click)="sort('email')" style="cursor:pointer">Email</th>
+      <th (click)="sort('phone')" style="cursor:pointer">Téléphone</th>
+      <th (click)="sort('department')" style="cursor:pointer">Département</th>
+      <th (click)="sort('active')" style="cursor:pointer">Actif</th>
+      <th class="text-center">Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let admin of paginatedAdmins">
+      <td>{{ admin.userName }}</td>
+      <td>{{ admin.email }}</td>
+      <td>{{ admin.phone }}</td>
+      <td>{{ admin.departement }}</td>
+      <!-- <td>{{ admin.active ? 'Oui' : 'Non' }}</td> -->
+      <td class="text-center">
+        <button class="btn btn-warning btn-sm me-2" (click)="openEditModal(admin)">Modifier</button>
+        <button class="btn btn-danger btn-sm" (click)="deleteAdmin(admin.idUser)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Modal Ajouter / Modifier -->
+<div class="modal fade" [class.show]="isAdding || adminForm.idUser" [style.display]="isAdding || adminForm.idUser ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="adminName">Nom</label>
+          <input id="adminName" type="text" class="form-control" placeholder="Entrez le nom" [(ngModel)]="adminForm.userName">
+        </div>
+        <div class="mb-3">
+          <label for="adminEmail">Email</label>
+          <input id="adminEmail" type="email" class="form-control" placeholder="Entrez l'email" [(ngModel)]="adminForm.email">
+        </div>
+        <div class="mb-3">
+          <label for="adminPhone">Téléphone</label>
+          <input id="adminPhone" type="text" class="form-control" placeholder="Entrez le téléphone" [(ngModel)]="adminForm.phone">
+        </div>
+        <div class="mb-3">
+          <label for="adminDept">Département</label>
+          <select id="adminDept" class="form-control" [(ngModel)]="adminForm.departement">
+            <option *ngFor="let dept of departmentList" [value]="dept">{{ dept }}</option>
+          </select>
+        </div>
+        <!-- <div class="mb-3">
+          <label for="adminActive">Actif</label>
+          <select id="adminActive" class="form-control" [(ngModel)]="adminForm.active">
+            <option [ngValue]="true">Oui</option>
+            <option [ngValue]="false">Non</option>
+          </select>
+        </div> -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+        <button class="btn btn-primary" (click)="saveAdmin()">{{ isAdding ? 'Ajouter' : 'Sauvegarder' }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <button type="button" class="btn btn-secondary" (click)="closeModal()">× Fermer</button>-->

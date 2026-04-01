@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:#df300d; padding:15px;">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Solife</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+
+        <!-- Dashboard Produits (tous connectés) -->
+        <li class="nav-item" *ngIf="isLoggedIn">
+          <a class="nav-link" [routerLink]="backPrefix + '/dashboard'" routerLinkActive="active">Dashboard Produits</a>
+        </li>
+
+        <!-- Liste des produits (client uniquement) -->
+        <li class="nav-item" *ngIf="isLoggedIn && role === 'client'">
+          <a class="nav-link" routerLink="/produits" routerLinkActive="active">Liste des produits</a>
+        </li>
+
+        <!-- Clients (admin uniquement) -->
+        <li class="nav-item" *ngIf="isLoggedIn && role === 'admin'">
+          <a class="nav-link" [routerLink]="backPrefix + '/clients'" routerLinkActive="active">Dashboard Clients</a>
+        </li>
+
+        <!-- Admins (admin uniquement) -->
+        <li class="nav-item" *ngIf="isLoggedIn && role === 'admin'">
+          <a class="nav-link" [routerLink]="backPrefix + '/admins'" routerLinkActive="active">Dashboard Admins</a>
+        </li>
+      </ul>
+
+      <div class="d-flex">
+        <!-- Logout -->
+        <button *ngIf="isLoggedIn" class="btn btn-outline-light ms-2" (click)="logout()">Logout</button>
+
+        <!-- Login / Sign up -->
+        <a *ngIf="!isLoggedIn" class="btn btn-light ms-2" routerLink="/login">Login</a>
+        <a *ngIf="!isLoggedIn" class="btn btn-light ms-2" routerLink="/register">Sign up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!--Créer produit (admin uniquement) -->
+  <!--<li class="nav-item" *ngIf="isLoggedIn && role === 'admin'">
+          <a class="nav-link" [routerLink]="backPrefix + '/produits/create'" routerLinkActive="active">Créer un produit</a>
+        </li> -->
+
+        <!-- Chatbot (admin uniquement) -->
+   <!--     <li class="nav-item" *ngIf="isLoggedIn && role === 'admin'">
+          <a class="nav-link" [routerLink]="backPrefix + '/chatbot'" routerLinkActive="active">Créer avec Chatbot</a>
+        </li> -->

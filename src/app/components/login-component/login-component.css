@@ -1,0 +1,35 @@
+.login-wrapper {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  background-color: #fff;
+}
+
+.login-card h2 {
+  font-weight: 700;
+  color: #df300d;
+}
+
+.form-control:focus {
+  border-color: #df300d;
+  box-shadow: 0 0 0 0.2rem rgba(223,48,13,.25);
+}
+
+.btn-primary {
+  background-color: #df300d;
+  border-color: #df300d;
+}
+
+.btn-primary:hover {
+  background-color: #b7240a;
+  border-color: #b7240a;
+}

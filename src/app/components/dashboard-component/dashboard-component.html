@@ -1,0 +1,13 @@
+<mat-toolbar color="primary">
+  <span>Gestion Users Dashboard</span>
+  <span class="spacer"></span>
+  <button mat-button (click)="logout()">Logout</button>
+</mat-toolbar>
+
+<div class="dashboard-content">
+  <div class="cards">
+    <a mat-card routerLink="/admin-list">Admins</a>
+    <a mat-card routerLink="/client-list">Clients</a>
+    <a mat-card routerLink="/register-admin">Register Admin</a>
+  </div>
+</div>
